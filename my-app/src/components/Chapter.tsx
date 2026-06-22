@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
+
 interface ChapterProps {
   title: string
-  children: React.ReactNode
+  children: ReactNode
 }
 
 export default function Chapter({ title, children }: ChapterProps) {

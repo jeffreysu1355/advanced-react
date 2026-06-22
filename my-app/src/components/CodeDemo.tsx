@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import Editor from '@monaco-editor/react'
 
 interface CodeFile {
@@ -8,8 +9,8 @@ interface CodeFile {
 }
 
 interface CodeDemoProps {
-  files: CodeFile[]
-  demo: React.ReactNode
+  files: [CodeFile, ...CodeFile[]]
+  demo: ReactNode
 }
 
 export default function CodeDemo({ files, demo }: CodeDemoProps) {

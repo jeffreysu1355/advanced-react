@@ -1,5 +1,7 @@
+import type { ReactNode } from 'react'
+
 interface TextBlockProps {
-  children: React.ReactNode
+  children: ReactNode
 }
 
 export default function TextBlock({ children }: TextBlockProps) {
