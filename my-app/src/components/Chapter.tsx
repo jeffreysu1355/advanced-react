@@ -8,12 +8,12 @@ interface ChapterProps {
 export default function Chapter({ title, children }: ChapterProps) {
   return (
     <div style={{
-      maxWidth: '900px',
-      margin: '0 auto',
       padding: '32px 24px',
       display: 'flex',
       flexDirection: 'column',
       gap: '32px',
+      boxSizing: 'border-box',
+      width: '100%',
     }}>
       <h1 style={{ margin: 0 }}>{title}</h1>
       {children}

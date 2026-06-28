@@ -52,7 +52,7 @@ export default function CodeDemo({ files, demo }: CodeDemoProps) {
           ))}
         </div>
         <Editor
-          height="400px"
+          height="500px"
           language={activeFile.language}
           value={activeFile.code}
           theme="vs-dark"
@@ -68,7 +68,7 @@ export default function CodeDemo({ files, demo }: CodeDemoProps) {
         border: '1px solid #313244',
         borderRadius: '8px',
         padding: '24px',
-        minHeight: '400px',
+        minHeight: '500px',
         background: '#1e1e2e',
       }}>
         {demo}
