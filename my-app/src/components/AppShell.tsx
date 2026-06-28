@@ -100,30 +100,6 @@ export default function AppShell({ chapters }: AppShellProps) {
         flex: 1,
         position: 'relative',
       }}>
-        {/* Desktop expand tab — fixed to left edge when sidebar is collapsed */}
-        {!mobile && !open && (
-          <button
-            onClick={() => setOpen(true)}
-            aria-label="Expand sidebar"
-            style={{
-              position: 'fixed',
-              top: `${TOPBAR_HEIGHT + 8}px`,
-              left: '6px',
-              zIndex: 60,
-              background: 'var(--bg)',
-              border: '1px solid var(--border)',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              padding: '6px 6px 6px 4px',
-              fontSize: '11px',
-              color: 'var(--text)',
-              lineHeight: 1,
-            }}
-          >
-            ▶
-          </button>
-        )}
-
         {/* Mobile backdrop */}
         {mobile && open && (
           <div
@@ -147,8 +123,8 @@ export default function AppShell({ chapters }: AppShellProps) {
           aria-modal={mobile && open ? true : undefined}
           aria-label={mobile && open ? 'Navigation' : undefined}
           style={{
-            width: open ? `${SIDEBAR_WIDTH}px` : 0,
-            minWidth: open ? `${SIDEBAR_WIDTH}px` : 0,
+            width: open ? `${SIDEBAR_WIDTH}px` : (mobile ? 0 : '36px'),
+            minWidth: open ? `${SIDEBAR_WIDTH}px` : (mobile ? 0 : '36px'),
             overflow: 'hidden',
             background: 'var(--bg)',
             borderRight: '1px solid var(--border)',
@@ -159,36 +135,47 @@ export default function AppShell({ chapters }: AppShellProps) {
             height: mobile ? `calc(100svh - ${TOPBAR_HEIGHT}px)` : 'auto',
             alignSelf: mobile ? undefined : 'flex-start',
             maxHeight: mobile ? undefined : `calc(100svh - ${TOPBAR_HEIGHT}px)`,
-            overflowY: 'auto',
+            overflowY: open ? 'auto' : 'hidden',
             zIndex: mobile ? 50 : undefined,
             boxSizing: 'border-box',
+            display: 'flex',
+            flexDirection: 'column',
           }}
         >
-          <div style={{ width: `${SIDEBAR_WIDTH}px` }}>
-            {/* Desktop collapse toggle */}
-            {!mobile && (
-              <div style={{
-                display: 'flex',
-                justifyContent: 'flex-end',
-                padding: '8px 8px 0',
-              }}>
-                <button
-                  onClick={() => setOpen((v) => !v)}
-                  aria-label={open ? 'Collapse sidebar' : 'Expand sidebar'}
-                  style={{
-                    background: 'none',
-                    border: '1px solid var(--border)',
-                    borderRadius: '4px',
-                    cursor: 'pointer',
-                    padding: '4px 8px',
-                    fontSize: '12px',
-                    color: 'var(--text)',
-                  }}
-                >
-                  {open ? '◀' : '▶'}
-                </button>
-              </div>
-            )}
+          {/* Desktop collapse toggle — always at rail width so it's never clipped */}
+          {!mobile && (
+            <div style={{
+              display: 'flex',
+              justifyContent: 'center',
+              padding: '8px 0',
+              width: '36px',
+              flexShrink: 0,
+              alignSelf: 'flex-start',
+            }}>
+              <button
+                onClick={() => setOpen((v) => !v)}
+                aria-label={open ? 'Collapse sidebar' : 'Expand sidebar'}
+                style={{
+                  background: 'none',
+                  border: '1px solid var(--border)',
+                  borderRadius: '4px',
+                  cursor: 'pointer',
+                  padding: '4px 5px',
+                  fontSize: '10px',
+                  color: 'var(--text)',
+                  lineHeight: 1,
+                }}
+              >
+                {open ? '◀' : '▶'}
+              </button>
+            </div>
+          )}
+          <div style={{
+            width: `${SIDEBAR_WIDTH}px`,
+            opacity: open ? 1 : 0,
+            transition: `opacity ${TRANSITION_MS}ms ease`,
+            pointerEvents: open ? undefined : 'none',
+          }}>
             <SidebarNav chapters={chapters} />
           </div>
         </aside>
