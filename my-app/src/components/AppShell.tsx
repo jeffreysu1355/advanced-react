@@ -116,33 +116,26 @@ export default function AppShell({ chapters }: AppShellProps) {
           />
         )}
 
-        {/* Sidebar */}
-        <aside
-          inert={(!open && !mobile) ? true : undefined}
-          role={mobile && open ? 'dialog' : undefined}
-          aria-modal={mobile && open ? true : undefined}
-          aria-label={mobile && open ? 'Navigation' : undefined}
-          style={{
-            width: open ? `${SIDEBAR_WIDTH}px` : (mobile ? 0 : '36px'),
-            minWidth: open ? `${SIDEBAR_WIDTH}px` : (mobile ? 0 : '36px'),
-            overflow: 'hidden',
-            background: 'var(--bg)',
-            borderRight: '1px solid var(--border)',
-            transition: `width ${TRANSITION_MS}ms ease, min-width ${TRANSITION_MS}ms ease`,
-            position: mobile ? 'fixed' : 'sticky',
-            top: `${TOPBAR_HEIGHT}px`,
-            left: 0,
-            height: mobile ? `calc(100svh - ${TOPBAR_HEIGHT}px)` : 'auto',
-            alignSelf: mobile ? undefined : 'flex-start',
-            maxHeight: mobile ? undefined : `calc(100svh - ${TOPBAR_HEIGHT}px)`,
-            overflowY: open ? 'auto' : 'hidden',
-            zIndex: mobile ? 50 : undefined,
-            boxSizing: 'border-box',
-            display: 'flex',
-            flexDirection: 'column',
-          }}
-        >
-          {/* Desktop collapse toggle — always at rail width so it's never clipped */}
+        {/* Sidebar rail — always visible on desktop, holds toggle + nav */}
+        <div style={{
+          width: open ? `${SIDEBAR_WIDTH}px` : (mobile ? 0 : '36px'),
+          minWidth: open ? `${SIDEBAR_WIDTH}px` : (mobile ? 0 : '36px'),
+          background: 'var(--bg)',
+          borderRight: '1px solid var(--border)',
+          transition: `width ${TRANSITION_MS}ms ease, min-width ${TRANSITION_MS}ms ease`,
+          position: mobile ? 'fixed' : 'sticky',
+          top: `${TOPBAR_HEIGHT}px`,
+          left: 0,
+          height: mobile ? `calc(100svh - ${TOPBAR_HEIGHT}px)` : 'auto',
+          alignSelf: mobile ? undefined : 'flex-start',
+          maxHeight: mobile ? undefined : `calc(100svh - ${TOPBAR_HEIGHT}px)`,
+          zIndex: mobile ? 50 : undefined,
+          boxSizing: 'border-box',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+        }}>
+          {/* Desktop toggle — outside inert zone so it always responds to clicks */}
           {!mobile && (
             <div style={{
               display: 'flex',
@@ -150,7 +143,6 @@ export default function AppShell({ chapters }: AppShellProps) {
               padding: '8px 0',
               width: '36px',
               flexShrink: 0,
-              alignSelf: 'flex-start',
             }}>
               <button
                 onClick={() => setOpen((v) => !v)}
@@ -170,15 +162,24 @@ export default function AppShell({ chapters }: AppShellProps) {
               </button>
             </div>
           )}
-          <div style={{
-            width: `${SIDEBAR_WIDTH}px`,
-            opacity: open ? 1 : 0,
-            transition: `opacity ${TRANSITION_MS}ms ease`,
-            pointerEvents: open ? undefined : 'none',
-          }}>
+
+          {/* Nav content — fades out when collapsed, pointer-events off so nothing is accidentally clickable */}
+          <aside
+            inert={(!open && !mobile) ? true : undefined}
+            role={mobile && open ? 'dialog' : undefined}
+            aria-modal={mobile && open ? true : undefined}
+            aria-label={mobile && open ? 'Navigation' : undefined}
+            style={{
+              width: `${SIDEBAR_WIDTH}px`,
+              opacity: open ? 1 : 0,
+              transition: `opacity ${TRANSITION_MS}ms ease`,
+              overflowY: 'auto',
+              flex: 1,
+            }}
+          >
             <SidebarNav chapters={chapters} />
-          </div>
-        </aside>
+          </aside>
+        </div>
 
         {/* Main content */}
         <main
