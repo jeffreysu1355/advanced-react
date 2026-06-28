@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import type { ChapterConfig } from '../App'
 import SidebarNav from './SidebarNav'
@@ -10,28 +10,32 @@ interface AppShellProps {
 const SIDEBAR_WIDTH = 240
 const TOPBAR_HEIGHT = 52
 const MOBILE_BREAKPOINT = 768
+const TRANSITION_MS = 240
+
+function getIsMobile() {
+  return window.innerWidth < MOBILE_BREAKPOINT
+}
 
 export default function AppShell({ chapters }: AppShellProps) {
-  const isMobile = () => window.innerWidth < MOBILE_BREAKPOINT
-  const [open, setOpen] = useState(() => !isMobile())
+  const [mobile, setMobile] = useState(() => getIsMobile())
+  const [open, setOpen] = useState(() => !getIsMobile())
   const location = useLocation()
-  const sidebarRef = useRef<HTMLElement>(null)
 
   // Close mobile sidebar on navigation
   useEffect(() => {
-    if (isMobile()) setOpen(false)
-  }, [location.pathname])
+    if (mobile) setOpen(false)
+  }, [location.pathname, mobile])
 
-  // Sync open state when window resizes across breakpoint
+  // Sync open and mobile state when window resizes across breakpoint
   useEffect(() => {
     function handleResize() {
-      setOpen(!isMobile())
+      const nowMobile = getIsMobile()
+      setMobile(nowMobile)
+      setOpen(!nowMobile)
     }
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
   }, [])
-
-  const mobile = isMobile()
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100svh' }}>
@@ -111,16 +115,15 @@ export default function AppShell({ chapters }: AppShellProps) {
 
         {/* Sidebar */}
         <aside
-          ref={sidebarRef}
           style={{
             width: open ? `${SIDEBAR_WIDTH}px` : 0,
             minWidth: open ? `${SIDEBAR_WIDTH}px` : 0,
             overflow: 'hidden',
             background: 'var(--bg)',
             borderRight: '1px solid var(--border)',
-            transition: `width ${240}ms ease, min-width ${240}ms ease`,
+            transition: `width ${TRANSITION_MS}ms ease, min-width ${TRANSITION_MS}ms ease`,
             position: mobile ? 'fixed' : 'sticky',
-            top: mobile ? `${TOPBAR_HEIGHT}px` : 0,
+            top: `${TOPBAR_HEIGHT}px`,
             left: 0,
             height: mobile ? `calc(100svh - ${TOPBAR_HEIGHT}px)` : 'auto',
             alignSelf: mobile ? undefined : 'flex-start',
