@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, Link } from 'react-router-dom'
 import type { ChapterConfig } from '../App'
 
 interface SidebarNavProps {
@@ -8,7 +8,6 @@ interface SidebarNavProps {
 
 export default function SidebarNav({ chapters }: SidebarNavProps) {
   const location = useLocation()
-  const navigate = useNavigate()
 
   const activeChapterId = chapters.find(
     (ch) => location.pathname === ch.path || location.pathname.startsWith(ch.path + '/')
@@ -37,23 +36,24 @@ export default function SidebarNav({ chapters }: SidebarNavProps) {
         return (
           <div key={ch.id}>
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <button
-                onClick={() => { navigate(ch.path); toggleExpand(ch.id) }}
+              <Link
+                to={ch.path}
+                onClick={() => { if (!expanded[ch.id]) toggleExpand(ch.id) }}
                 style={{
                   flex: 1,
                   textAlign: 'left',
-                  background: 'none',
-                  border: 'none',
                   padding: '8px 16px',
                   cursor: 'pointer',
                   fontFamily: 'inherit',
                   fontSize: '14px',
                   fontWeight: isActiveChapter ? 600 : 400,
                   color: isActiveChapter ? 'var(--text-h)' : 'var(--text)',
+                  textDecoration: 'none',
+                  display: 'block',
                 }}
               >
                 {ch.title}
-              </button>
+              </Link>
               <button
                 onClick={() => toggleExpand(ch.id)}
                 aria-label={expanded[ch.id] ? 'Collapse' : 'Expand'}
@@ -74,17 +74,16 @@ export default function SidebarNav({ chapters }: SidebarNavProps) {
             {expanded[ch.id] && (
               <div>
                 {ch.sections.map((sec) => {
-                  const isActiveSection = location.pathname === sec.path
+                  const isActiveSection = (location.pathname + location.hash) === sec.path
                   return (
-                    <button
+                    <Link
                       key={sec.id}
-                      onClick={() => navigate(sec.path)}
+                      to={sec.path}
                       style={{
                         display: 'block',
                         width: '100%',
                         textAlign: 'left',
                         background: isActiveSection ? 'var(--accent-bg)' : 'none',
-                        border: 'none',
                         borderLeft: isActiveSection
                           ? '2px solid var(--accent)'
                           : '2px solid transparent',
@@ -93,10 +92,12 @@ export default function SidebarNav({ chapters }: SidebarNavProps) {
                         fontFamily: 'inherit',
                         fontSize: '13px',
                         color: isActiveSection ? 'var(--accent)' : 'var(--text)',
+                        textDecoration: 'none',
+                        boxSizing: 'border-box' as const,
                       }}
                     >
                       {sec.title}
-                    </button>
+                    </Link>
                   )
                 })}
               </div>

@@ -3,6 +3,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom'
 import type { ChapterConfig } from '../App'
 import SidebarNav from './SidebarNav'
 
+
 interface AppShellProps {
   chapters: ChapterConfig[]
 }
@@ -71,6 +72,25 @@ export default function AppShell({ chapters }: AppShellProps) {
           ⌂ Home
         </Link>
 
+        {/* Desktop expand button — shown when sidebar is collapsed */}
+        {!mobile && !open && (
+          <button
+            onClick={() => setOpen(true)}
+            aria-label="Expand sidebar"
+            style={{
+              background: 'none',
+              border: '1px solid var(--border)',
+              borderRadius: '4px',
+              cursor: 'pointer',
+              padding: '4px 8px',
+              fontSize: '12px',
+              color: 'var(--text)',
+            }}
+          >
+            ▶
+          </button>
+        )}
+
         {/* Mobile hamburger */}
         {mobile && (
           <button
@@ -105,8 +125,10 @@ export default function AppShell({ chapters }: AppShellProps) {
             onClick={() => setOpen(false)}
             style={{
               position: 'fixed',
-              inset: 0,
               top: `${TOPBAR_HEIGHT}px`,
+              right: 0,
+              bottom: 0,
+              left: 0,
               background: 'rgba(0,0,0,0.3)',
               zIndex: 49,
             }}
@@ -115,6 +137,10 @@ export default function AppShell({ chapters }: AppShellProps) {
 
         {/* Sidebar */}
         <aside
+          inert={(!open && !mobile) ? true : undefined}
+          role={mobile && open ? 'dialog' : undefined}
+          aria-modal={mobile && open ? true : undefined}
+          aria-label={mobile && open ? 'Navigation' : undefined}
           style={{
             width: open ? `${SIDEBAR_WIDTH}px` : 0,
             minWidth: open ? `${SIDEBAR_WIDTH}px` : 0,
@@ -163,7 +189,10 @@ export default function AppShell({ chapters }: AppShellProps) {
         </aside>
 
         {/* Main content */}
-        <main style={{ flex: 1, minWidth: 0 }}>
+        <main
+          inert={(mobile && open) ? true : undefined}
+          style={{ flex: 1, minWidth: 0 }}
+        >
           <Outlet />
         </main>
       </div>

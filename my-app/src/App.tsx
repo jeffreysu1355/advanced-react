@@ -28,7 +28,7 @@ export const chapters: ChapterConfig[] = [
       {
         id: 'what-causes-re-renders',
         title: 'What causes re-renders',
-        path: '/chapter-one',
+        path: '/chapter-one#what-causes-re-renders',
       },
     ],
   },
@@ -36,9 +36,11 @@ export const chapters: ChapterConfig[] = [
 
 function Home() {
   return (
-    <ul>
-      <li><Link to="/chapter-one">Chapter One</Link></li>
-    </ul>
+    <div style={{ padding: '32px 24px', maxWidth: '900px', margin: '0 auto' }}>
+      <ul style={{ textAlign: 'left' }}>
+        <li><Link to="/chapter-one">Chapter One</Link></li>
+      </ul>
+    </div>
   )
 }
 
