@@ -72,25 +72,6 @@ export default function AppShell({ chapters }: AppShellProps) {
           ⌂ Home
         </Link>
 
-        {/* Desktop expand button — shown when sidebar is collapsed */}
-        {!mobile && !open && (
-          <button
-            onClick={() => setOpen(true)}
-            aria-label="Expand sidebar"
-            style={{
-              background: 'none',
-              border: '1px solid var(--border)',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              padding: '4px 8px',
-              fontSize: '12px',
-              color: 'var(--text)',
-            }}
-          >
-            ▶
-          </button>
-        )}
-
         {/* Mobile hamburger */}
         {mobile && (
           <button
@@ -119,6 +100,31 @@ export default function AppShell({ chapters }: AppShellProps) {
         flex: 1,
         position: 'relative',
       }}>
+        {/* Desktop expand tab — fixed to left edge when sidebar is collapsed */}
+        {!mobile && !open && (
+          <button
+            onClick={() => setOpen(true)}
+            aria-label="Expand sidebar"
+            style={{
+              position: 'fixed',
+              top: `${TOPBAR_HEIGHT + 8}px`,
+              left: 0,
+              zIndex: 60,
+              background: 'var(--bg)',
+              border: '1px solid var(--border)',
+              borderLeft: 'none',
+              borderRadius: '0 4px 4px 0',
+              cursor: 'pointer',
+              padding: '6px 6px 6px 4px',
+              fontSize: '11px',
+              color: 'var(--text)',
+              lineHeight: 1,
+            }}
+          >
+            ▶
+          </button>
+        )}
+
         {/* Mobile backdrop */}
         {mobile && open && (
           <div
